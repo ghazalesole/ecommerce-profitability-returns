@@ -1,0 +1,6 @@
+status,items,orders,merchandise_value
+Shipped,51079,35451,3016321.72
+Complete,43150,29807,2557327.38
+Processing,34469,23858,2065643.24
+Cancelled,25738,17817,1545415.91
+Returned,17011,11744,1007096.82

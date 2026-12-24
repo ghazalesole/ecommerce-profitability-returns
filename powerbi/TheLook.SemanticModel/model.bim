@@ -1,0 +1,1136 @@
+{
+  "name": "TheLook",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Baseline",
+        "description": "All categories in complete months from February 2019 through July 2026. Fixed benchmark.",
+        "lineageTag": "ec01355c-4851-5609-a094-62070a133e47",
+        "columns": [
+          {
+            "name": "Orders",
+            "dataType": "int64",
+            "sourceColumn": "Orders",
+            "summarizeBy": "none",
+            "lineageTag": "7349a55d-9eae-5d33-91bf-a65c2c2e97bf",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Customers",
+            "dataType": "int64",
+            "sourceColumn": "Customers",
+            "summarizeBy": "none",
+            "lineageTag": "f3b60912-2e4d-5136-869f-c9e68f2a1fbb",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Items",
+            "dataType": "int64",
+            "sourceColumn": "Items",
+            "summarizeBy": "none",
+            "lineageTag": "5b9fd041-6dc1-5f65-a1be-853df6bf03fd",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Ordered",
+            "dataType": "decimal",
+            "sourceColumn": "Ordered",
+            "summarizeBy": "none",
+            "lineageTag": "188b3d0b-9f79-5b19-880d-d91ad5dec169",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Total sales",
+            "dataType": "decimal",
+            "sourceColumn": "Total sales",
+            "summarizeBy": "none",
+            "lineageTag": "95c75ec4-0e36-5a9d-813a-1da54fa59874",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Inventory cost",
+            "dataType": "decimal",
+            "sourceColumn": "Inventory cost",
+            "summarizeBy": "none",
+            "lineageTag": "d997d53d-4e13-5946-af69-2a39c1560335",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Portfolio exposure",
+            "dataType": "decimal",
+            "sourceColumn": "Portfolio exposure",
+            "summarizeBy": "none",
+            "lineageTag": "e1828c39-5d64-5dfc-ac1e-540be4280d73",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Baseline",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Orders\", \"Customers\", \"Items\", \"Ordered\", \"Total sales\", \"Inventory cost\", \"Portfolio exposure\"}, {",
+                "        {29807, 26350, 43150, 10191805.08, 2557327.38, 1228544.35, 524316.76}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Orders\", Int64.Type}, {\"Customers\", Int64.Type}, {\"Items\", Int64.Type}, {\"Ordered\", Currency.Type}, {\"Total sales\", Currency.Type}, {\"Inventory cost\", Currency.Type}, {\"Portfolio exposure\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Completed sales",
+            "expression": "SUM('Baseline'[Total sales])",
+            "lineageTag": "6a53e9fd-38ce-54ee-8c8d-642aff15f95f",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Completed orders",
+            "expression": "SUM('Baseline'[Orders])",
+            "lineageTag": "f335155d-90b7-5e54-b118-b450056054dc",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Completed customers",
+            "expression": "SUM('Baseline'[Customers])",
+            "lineageTag": "1c01a8b7-0820-5b3e-a020-38950c25009e",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Gross profit",
+            "expression": "[Completed sales] - SUM('Baseline'[Inventory cost])",
+            "lineageTag": "b8580201-bb26-5a25-8e92-8a4b7ba5b7eb",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Completed merchandise less matched inventory cost. Excludes operating costs."
+          },
+          {
+            "name": "Margin",
+            "expression": "DIVIDE([Gross profit], [Completed sales])",
+            "lineageTag": "c4c00468-7f5d-5a05-b6cb-12356c525067",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Average order",
+            "expression": "DIVIDE([Completed sales], [Completed orders])",
+            "lineageTag": "674fab11-1d12-53c6-8880-b9db4c3124fc",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "All exposure",
+            "expression": "SUM('Baseline'[Portfolio exposure])",
+            "lineageTag": "9d4eba8c-1933-5a80-bdb9-b37f11a22b72",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Gross profit associated with returns. Actual recovery and handling costs are unknown."
+          },
+          {
+            "name": "Scenario exposure",
+            "expression": "IF(SELECTEDVALUE('Scope'[Coverage], \"All categories\") = \"Outerwear & Coats + Jeans\", CALCULATE([Exposure], REMOVEFILTERS('Merchandise'), 'Merchandise'[Category] IN {\"Outerwear & Coats\", \"Jeans\"}), [All exposure])",
+            "lineageTag": "a6af55a8-15b3-5114-93aa-547a48ce9a4f",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Assumed reduction",
+            "expression": "DIVIDE(SELECTEDVALUE('Reduction'[Amount], 5), 100)",
+            "lineageTag": "5dde0906-c86a-5cca-ba6c-b7a57037b961",
+            "formatString": "0%"
+          },
+          {
+            "name": "Kept share",
+            "expression": "DIVIDE(SELECTEDVALUE('Conversion'[Amount], 60), 100)",
+            "lineageTag": "8e934729-058b-5fea-a731-e8df349cd2e6",
+            "formatString": "0%"
+          },
+          {
+            "name": "Spending",
+            "expression": "SELECTEDVALUE('Budget'[Amount], 10000)",
+            "lineageTag": "322283b4-156b-5fc5-8e51-8d0027f22220",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Retained profit",
+            "expression": "[Scenario exposure] * [Assumed reduction] * [Kept share]",
+            "lineageTag": "6a7be7b7-386f-5201-b0a6-8a7e4b7c52d1",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Hypothetical profit retained under the selected scenario, before one-time pilot cost."
+          },
+          {
+            "name": "After pilot cost",
+            "expression": "[Retained profit] - [Spending]",
+            "lineageTag": "ef7c3d97-1d19-5161-b471-c05ab012b401",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Hypothetical merchandise benefit less one-time pilot cost across the full historical window."
+          },
+          {
+            "name": "Required reduction",
+            "expression": "IF([Spending] = 0, 0, DIVIDE([Spending], [Scenario exposure] * [Kept share]))",
+            "lineageTag": "afd9c851-fddf-55b0-91f4-b9bed009da6e",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "description": "Break-even reduction. Undefined when no sales are kept and costs are positive."
+          },
+          {
+            "name": "Break even",
+            "expression": "IF(ISBLANK([Required reduction]) || [Required reduction] > 1, \"Unreachable\", FORMAT([Required reduction], \"0.00%\"))",
+            "lineageTag": "82d6a1c6-3371-5e9e-826b-8f347c674629"
+          },
+          {
+            "name": "Net by reduction",
+            "expression": "VAR Cut = SELECTEDVALUE('Sensitivity'[Reduction]) RETURN IF(NOT ISBLANK(Cut), [Scenario exposure] * Cut * [Kept share] - [Spending])",
+            "lineageTag": "6c831696-8db3-5609-8eec-75bf51b8e20a",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Assumptions",
+            "expression": "FORMAT([Assumed reduction], \"0%\") & \" reduction     /     \" & FORMAT([Kept share], \"0%\") & \" kept     /     \" & FORMAT([Spending], \"$#,0\") & \" cost\"",
+            "lineageTag": "b479989d-db68-560b-a2b6-0a7afc11aed4"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Lifecycle",
+        "description": "All statuses for the same reporting window. Only completed and returned items count as delivered.",
+        "lineageTag": "c6ad0e99-6ee0-5a42-b17a-9cdf0b6c20d2",
+        "columns": [
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none",
+            "lineageTag": "b7b94a5f-2d16-579e-9523-eb58f7b478a6"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none",
+            "lineageTag": "74efc534-9687-5b05-8d49-6129a159c745",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Status orders",
+            "dataType": "int64",
+            "sourceColumn": "Status orders",
+            "summarizeBy": "none",
+            "lineageTag": "69108e29-19b8-5990-8e47-424f3f9d199e",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Merchandise",
+            "dataType": "decimal",
+            "sourceColumn": "Merchandise",
+            "summarizeBy": "none",
+            "lineageTag": "4d74f864-810f-59ac-8aa7-e987d684b3f5",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Lifecycle",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Status\", \"Quantity\", \"Status orders\", \"Merchandise\"}, {",
+                "        {\"Shipped\", 51079, 35451, 3016321.72},",
+                "        {\"Complete\", 43150, 29807, 2557327.38},",
+                "        {\"Processing\", 34469, 23858, 2065643.24},",
+                "        {\"Cancelled\", 25738, 17817, 1545415.91},",
+                "        {\"Returned\", 17011, 11744, 1007096.82}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Status\", type text}, {\"Quantity\", Int64.Type}, {\"Status orders\", Int64.Type}, {\"Merchandise\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ordered value",
+            "expression": "SUM('Baseline'[Ordered])",
+            "lineageTag": "d079cd61-041e-5eb2-a2b3-8b73abc9c86b",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "description": "Original unrounded aggregate. The five displayed status amounts sum to one cent less."
+          },
+          {
+            "name": "Status value",
+            "expression": "SUM('Lifecycle'[Merchandise])",
+            "lineageTag": "626eaf37-9b0b-5618-b039-05c49edec551",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Item count",
+            "expression": "SUM('Lifecycle'[Quantity])",
+            "lineageTag": "7325be14-ad91-5039-a7cb-69aa8b9361c4",
+            "formatString": "#,0"
+          },
+          {
+            "name": "All delivered",
+            "expression": "CALCULATE([Item count], REMOVEFILTERS('Lifecycle'), 'Lifecycle'[Status] IN {\"Complete\", \"Returned\"})",
+            "lineageTag": "e88b078f-33ae-5e38-923c-ab4aebbeda41",
+            "formatString": "#,0"
+          },
+          {
+            "name": "All returned",
+            "expression": "CALCULATE([Item count], REMOVEFILTERS('Lifecycle'), 'Lifecycle'[Status] = \"Returned\")",
+            "lineageTag": "d553bedc-d00b-52cb-81c8-c36cf8a9a37e",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Portfolio rate",
+            "expression": "DIVIDE([All returned], [All delivered])",
+            "lineageTag": "a3f5241a-5163-566f-a7e5-74b24666af3e",
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Monthly",
+        "description": "Complete months represented in the latest twelve-month SQL extract. Monthly rates are valid only at a single month.",
+        "lineageTag": "0697677c-e5cf-5521-a12d-909373dcf790",
+        "columns": [
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "summarizeBy": "none",
+            "lineageTag": "7607e7f6-5b0f-5ca9-bbb0-a1e42f6bff28"
+          },
+          {
+            "name": "Orders",
+            "dataType": "int64",
+            "sourceColumn": "Orders",
+            "summarizeBy": "none",
+            "lineageTag": "558ada69-91d0-51e7-ad03-ac66dd6c0142",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Value",
+            "dataType": "decimal",
+            "sourceColumn": "Value",
+            "summarizeBy": "none",
+            "lineageTag": "e8b48832-a40a-573b-8b6c-b93e2dfc0743",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Earnings",
+            "dataType": "decimal",
+            "sourceColumn": "Earnings",
+            "summarizeBy": "none",
+            "lineageTag": "20e56cf6-1484-5dba-bb7c-ee642550d8b6",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Return pct",
+            "dataType": "double",
+            "sourceColumn": "Return pct",
+            "summarizeBy": "none",
+            "lineageTag": "b23f014d-24c6-5eb9-abc2-f68c45207d20",
+            "isHidden": true
+          },
+          {
+            "name": "MoM pct",
+            "dataType": "double",
+            "sourceColumn": "MoM pct",
+            "summarizeBy": "none",
+            "lineageTag": "8c8c3e64-34d3-5741-a0db-052557d664bf",
+            "isHidden": true
+          },
+          {
+            "name": "YoY pct",
+            "dataType": "double",
+            "sourceColumn": "YoY pct",
+            "summarizeBy": "none",
+            "lineageTag": "5c9b8c65-77fc-5483-823b-8eae5a98d170",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Month\", \"Orders\", \"Value\", \"Earnings\", \"Return pct\", \"MoM pct\", \"YoY pct\"}, {",
+                "        {\"2025-08\", 725, 61598.71, 32136.48, 28.57, 17.16, 68.08},",
+                "        {\"2025-09\", 695, 58000.81, 30181.12, 28.80, -5.84, 49.76},",
+                "        {\"2025-10\", 782, 68492.72, 35597.69, 28.33, 18.09, 63.87},",
+                "        {\"2025-11\", 745, 64733.84, 33660.11, 27.11, -5.49, 61.77},",
+                "        {\"2025-12\", 809, 67972.57, 35301.20, 30.07, 5.00, 54.63},",
+                "        {\"2026-01\", 865, 73004.23, 38135.97, 29.55, 7.40, 53.80},",
+                "        {\"2026-02\", 836, 69866.69, 36003.66, 29.85, -4.30, 40.32},",
+                "        {\"2026-03\", 996, 84814.72, 43760.16, 28.89, 21.40, 94.45},",
+                "        {\"2026-04\", 1033, 92553.85, 47855.54, 27.05, 9.12, 90.60},",
+                "        {\"2026-05\", 1162, 98702.60, 51611.15, 27.99, 6.64, 89.61},",
+                "        {\"2026-06\", 1312, 113345.73, 59293.78, 30.31, 14.84, 120.03},",
+                "        {\"2026-07\", 1582, 135004.12, 70045.12, 28.72, 19.11, 156.78}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Month\", type text}, {\"Orders\", Int64.Type}, {\"Value\", Currency.Type}, {\"Earnings\", Currency.Type}, {\"Return pct\", type number}, {\"MoM pct\", type number}, {\"YoY pct\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sales",
+            "expression": "SUM('Monthly'[Value])",
+            "lineageTag": "21e15c43-0c92-5cc6-95da-3b190dfeaa7b",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Profit",
+            "expression": "SUM('Monthly'[Earnings])",
+            "lineageTag": "53277823-8e1f-5de2-b9ec-051abff3a646",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Order count",
+            "expression": "SUM('Monthly'[Orders])",
+            "lineageTag": "516dd1d5-f8d2-5cf5-a921-8b45260cff13",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Monthly margin",
+            "expression": "DIVIDE([Profit], [Sales])",
+            "lineageTag": "6e572851-e428-5c25-b0a0-0738fda04fee",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Monthly AOV",
+            "expression": "DIVIDE([Sales], [Order count])",
+            "lineageTag": "8775fc8a-4f69-5323-9971-21a001632f5c",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Item returns",
+            "expression": "IF(HASONEVALUE('Monthly'[Month]), DIVIDE(SELECTEDVALUE('Monthly'[Return pct]), 100))",
+            "lineageTag": "7b8d0675-b9dd-5373-b483-9ef0ab2369a2",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "MoM",
+            "expression": "IF(HASONEVALUE('Monthly'[Month]), DIVIDE(SELECTEDVALUE('Monthly'[MoM pct]), 100))",
+            "lineageTag": "4616a248-dba2-5d60-bae3-5645e3c3e94b",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "YoY",
+            "expression": "IF(HASONEVALUE('Monthly'[Month]), DIVIDE(SELECTEDVALUE('Monthly'[YoY pct]), 100))",
+            "lineageTag": "fd8dd928-59e9-5234-a760-722b6ef000b9",
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Merchandise",
+        "description": "Union of both published category lists. Each contains ten ranked categories, with nine in common.",
+        "lineageTag": "9ee7d58d-0c56-5341-bc66-655f45b7486a",
+        "columns": [
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "lineageTag": "ddff8a34-67c3-53a9-9db6-ef484706b9bd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Merchandise",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Category\"}, {",
+                "        {\"Accessories\"},",
+                "        {\"Active\"},",
+                "        {\"Dresses\"},",
+                "        {\"Fashion Hoodies & Sweatshirts\"},",
+                "        {\"Jeans\"},",
+                "        {\"Outerwear & Coats\"},",
+                "        {\"Shorts\"},",
+                "        {\"Sleep & Lounge\"},",
+                "        {\"Suits & Sport Coats\"},",
+                "        {\"Sweaters\"},",
+                "        {\"Swim\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Category\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Product",
+        "description": "Ten largest category profit contributors in the complete period.",
+        "lineageTag": "ad01f664-16c8-5909-8cf6-d91a292aa13f",
+        "columns": [
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "lineageTag": "7c01766b-018d-5b05-9921-b4f2b6aafd68",
+            "isHidden": true
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "Quantity",
+            "summarizeBy": "none",
+            "lineageTag": "852c85f5-8849-55db-b5b3-2d9800484cea",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Revenue",
+            "dataType": "decimal",
+            "sourceColumn": "Revenue",
+            "summarizeBy": "none",
+            "lineageTag": "4cc15860-209a-5838-86cc-db6f1246e901",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Profit amount",
+            "dataType": "decimal",
+            "sourceColumn": "Profit amount",
+            "summarizeBy": "none",
+            "lineageTag": "687105b1-88ce-58ef-924a-e1d260645b4b",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Return pct",
+            "dataType": "double",
+            "sourceColumn": "Return pct",
+            "summarizeBy": "none",
+            "lineageTag": "755b0d68-30dd-5c81-8066-8360a6c20f7f",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Category\", \"Quantity\", \"Revenue\", \"Profit amount\", \"Return pct\"}, {",
+                "        {\"Outerwear & Coats\", 2199, 313195.26, 174139.80, 28.79},",
+                "        {\"Jeans\", 2910, 284607.41, 132599.21, 29.28},",
+                "        {\"Sweaters\", 2630, 194727.57, 100868.30, 28.36},",
+                "        {\"Suits & Sport Coats\", 1196, 149965.85, 89863.07, 28.43},",
+                "        {\"Swim\", 2668, 152988.57, 75534.59, 27.91},",
+                "        {\"Fashion Hoodies & Sweatshirts\", 2835, 152734.85, 73337.14, 26.91},",
+                "        {\"Sleep & Lounge\", 2677, 130560.16, 67370.12, 27.75},",
+                "        {\"Dresses\", 1385, 122419.66, 67197.58, 27.37},",
+                "        {\"Active\", 2164, 107192.87, 62305.31, 27.79},",
+                "        {\"Accessories\", 2335, 102760.31, 61506.64, 29.77}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Category\", type text}, {\"Quantity\", Int64.Type}, {\"Revenue\", Currency.Type}, {\"Profit amount\", Currency.Type}, {\"Return pct\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Category profit",
+            "expression": "SUM('Product'[Profit amount])",
+            "lineageTag": "62944bbf-5273-5bc1-9564-76cbf8c62f4f",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Category sales",
+            "expression": "SUM('Product'[Revenue])",
+            "lineageTag": "55ef3fe7-2b7a-5be9-bb49-e5c597264567",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Completed items",
+            "expression": "SUM('Product'[Quantity])",
+            "lineageTag": "ffb6c0ee-748f-5006-8a0c-536c28fe809a",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Category margin",
+            "expression": "DIVIDE([Category profit], [Category sales])",
+            "lineageTag": "191a33b7-2993-52ec-bb05-86b22bdc114d",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Profit share",
+            "expression": "DIVIDE([Category profit], [Gross profit])",
+            "lineageTag": "6d499818-ae96-574d-b952-5153f13b0c03",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "description": "Contribution to all completed gross profit, including categories outside the top ten."
+          },
+          {
+            "name": "GP per item",
+            "expression": "DIVIDE([Category profit], [Completed items])",
+            "lineageTag": "19ec9cc2-829a-5290-9050-1272649d2e51",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Published rate",
+            "expression": "IF(HASONEVALUE('Product'[Category]), DIVIDE(SELECTEDVALUE('Product'[Return pct]), 100))",
+            "lineageTag": "8b0e8ac5-9a31-5d0b-80ff-93a3caed93f1",
+            "formatString": "0.00%;-0.00%;0.00%"
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Risk",
+        "description": "Ten largest categories by returned gross-profit exposure, separate from the profit ranking.",
+        "lineageTag": "cbed6909-8747-567a-a59a-60bff75ae43d",
+        "columns": [
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none",
+            "lineageTag": "5e71f286-62f1-595a-b88b-065bdc92fec4",
+            "isHidden": true
+          },
+          {
+            "name": "Complete",
+            "dataType": "int64",
+            "sourceColumn": "Complete",
+            "summarizeBy": "none",
+            "lineageTag": "4800a935-775e-5b70-a90f-bf06115216c8",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Returned",
+            "dataType": "int64",
+            "sourceColumn": "Returned",
+            "summarizeBy": "none",
+            "lineageTag": "9142b856-8b51-50b9-aa2b-cb16dfdd7934",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Value",
+            "dataType": "decimal",
+            "sourceColumn": "Value",
+            "summarizeBy": "none",
+            "lineageTag": "a5f4bfa3-0a00-54c2-bd4e-c0a22c644924",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          },
+          {
+            "name": "At risk",
+            "dataType": "decimal",
+            "sourceColumn": "At risk",
+            "summarizeBy": "none",
+            "lineageTag": "1f073c70-7dd9-5a8c-953a-cbb2d9d10fdb",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Risk",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Category\", \"Complete\", \"Returned\", \"Value\", \"At risk\"}, {",
+                "        {\"Outerwear & Coats\", 2199, 889, 130150.46, 72430.63},",
+                "        {\"Jeans\", 2910, 1205, 116624.37, 54231.75},",
+                "        {\"Sweaters\", 2630, 1041, 77506.73, 40311.49},",
+                "        {\"Suits & Sport Coats\", 1196, 475, 58993.32, 35322.20},",
+                "        {\"Swim\", 2668, 1033, 60819.21, 30544.83},",
+                "        {\"Fashion Hoodies & Sweatshirts\", 2835, 1044, 55437.16, 26652.87},",
+                "        {\"Sleep & Lounge\", 2677, 1028, 49598.27, 25822.56},",
+                "        {\"Shorts\", 2634, 1029, 48617.02, 24188.25},",
+                "        {\"Dresses\", 1385, 522, 43699.23, 24047.67},",
+                "        {\"Active\", 2164, 833, 39899.63, 23144.13}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Category\", type text}, {\"Complete\", Int64.Type}, {\"Returned\", Int64.Type}, {\"Value\", Currency.Type}, {\"At risk\", Currency.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Delivered",
+            "expression": "SUM('Risk'[Complete]) + SUM('Risk'[Returned])",
+            "lineageTag": "09e847db-4e8d-5bd7-a60b-22f667bb5230",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Returns",
+            "expression": "SUM('Risk'[Returned])",
+            "lineageTag": "8be79752-f3d1-560a-958d-af43b0b3c38c",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Returned value",
+            "expression": "SUM('Risk'[Value])",
+            "lineageTag": "a77d5860-52cd-50f9-84a2-fe9fa140b1b4",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Exposure",
+            "expression": "SUM('Risk'[At risk])",
+            "lineageTag": "1ce3bc3a-f757-5606-a68b-7e057fb22863",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00"
+          },
+          {
+            "name": "Exposure share",
+            "expression": "DIVIDE([Exposure], [All exposure])",
+            "lineageTag": "3401f951-97da-5b7b-9a3f-9be9867874ef",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Return rate",
+            "expression": "DIVIDE([Returns], [Delivered])",
+            "lineageTag": "01a808e3-4c16-58c0-b623-57e61420a56a",
+            "formatString": "0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Rest rate",
+            "expression": "IF([Delivered] > 0, DIVIDE([All returned] - [Returns], [All delivered] - [Delivered]))",
+            "lineageTag": "61132b80-bb05-5aa7-abae-487173d7e3bf",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "description": "All other delivered items, including omitted categories."
+          },
+          {
+            "name": "Rate gap",
+            "expression": "IF(NOT ISBLANK([Rest rate]), 100 * ([Return rate] - [Rest rate]))",
+            "lineageTag": "fb2463ee-bd5b-57a9-a387-a3fc76ff31dc",
+            "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\"",
+            "description": "Percentage points above or below all other delivered items. Descriptive comparison."
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Scope",
+        "description": "Hypothetical pilot selection. The two-category exposure uses the two original rows.",
+        "lineageTag": "0348bf9e-5f4c-577a-ba11-7be09f8e9736",
+        "columns": [
+          {
+            "name": "Coverage",
+            "dataType": "string",
+            "sourceColumn": "Coverage",
+            "summarizeBy": "none",
+            "lineageTag": "3ba4afa2-f143-5fd6-bc08-9c7cbc27468c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Scope",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Coverage\"}, {",
+                "        {\"All categories\"},",
+                "        {\"Outerwear & Coats + Jeans\"}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Coverage\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Reduction",
+        "description": "Independent scenario input. Select one choice.",
+        "lineageTag": "0e2e5298-ab0d-59fc-8a9e-315829beeef1",
+        "columns": [
+          {
+            "name": "Relative cut",
+            "dataType": "string",
+            "sourceColumn": "Relative cut",
+            "summarizeBy": "none",
+            "lineageTag": "a123f7f9-6d2e-553a-9407-38a2ab963e0a",
+            "sortByColumn": "Amount"
+          },
+          {
+            "name": "Amount",
+            "dataType": "int64",
+            "sourceColumn": "Amount",
+            "summarizeBy": "none",
+            "lineageTag": "ba7381c6-d9ae-5992-936b-32abf8e97f6c",
+            "formatString": "#,0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Reduction",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Relative cut\", \"Amount\"}, {",
+                "        {\"0%\", 0},",
+                "        {\"1%\", 1},",
+                "        {\"2%\", 2},",
+                "        {\"3%\", 3},",
+                "        {\"4%\", 4},",
+                "        {\"5%\", 5},",
+                "        {\"6%\", 6},",
+                "        {\"7%\", 7},",
+                "        {\"8%\", 8},",
+                "        {\"9%\", 9},",
+                "        {\"10%\", 10},",
+                "        {\"11%\", 11},",
+                "        {\"12%\", 12},",
+                "        {\"13%\", 13},",
+                "        {\"14%\", 14},",
+                "        {\"15%\", 15},",
+                "        {\"16%\", 16},",
+                "        {\"17%\", 17},",
+                "        {\"18%\", 18},",
+                "        {\"19%\", 19},",
+                "        {\"20%\", 20}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Relative cut\", type text}, {\"Amount\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Conversion",
+        "description": "Independent scenario input. Select one choice.",
+        "lineageTag": "87416703-da0f-5687-bf2f-c5013b72f36c",
+        "columns": [
+          {
+            "name": "Share kept",
+            "dataType": "string",
+            "sourceColumn": "Share kept",
+            "summarizeBy": "none",
+            "lineageTag": "9a326b04-151a-5682-ae1e-a0a3997e58a7",
+            "sortByColumn": "Amount"
+          },
+          {
+            "name": "Amount",
+            "dataType": "int64",
+            "sourceColumn": "Amount",
+            "summarizeBy": "none",
+            "lineageTag": "badd9e00-ce4f-5c11-86f2-c032ff1447a6",
+            "formatString": "#,0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Conversion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Share kept\", \"Amount\"}, {",
+                "        {\"0%\", 0},",
+                "        {\"5%\", 5},",
+                "        {\"10%\", 10},",
+                "        {\"15%\", 15},",
+                "        {\"20%\", 20},",
+                "        {\"25%\", 25},",
+                "        {\"30%\", 30},",
+                "        {\"35%\", 35},",
+                "        {\"40%\", 40},",
+                "        {\"45%\", 45},",
+                "        {\"50%\", 50},",
+                "        {\"55%\", 55},",
+                "        {\"60%\", 60},",
+                "        {\"65%\", 65},",
+                "        {\"70%\", 70},",
+                "        {\"75%\", 75},",
+                "        {\"80%\", 80},",
+                "        {\"85%\", 85},",
+                "        {\"90%\", 90},",
+                "        {\"95%\", 95},",
+                "        {\"100%\", 100}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Share kept\", type text}, {\"Amount\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Budget",
+        "description": "Independent scenario input. Select one choice.",
+        "lineageTag": "a4e72548-1477-524a-8778-9e2d7497eab8",
+        "columns": [
+          {
+            "name": "Pilot cost",
+            "dataType": "string",
+            "sourceColumn": "Pilot cost",
+            "summarizeBy": "none",
+            "lineageTag": "0b543dab-456a-5a23-bd86-3ded295b67c7",
+            "sortByColumn": "Amount"
+          },
+          {
+            "name": "Amount",
+            "dataType": "int64",
+            "sourceColumn": "Amount",
+            "summarizeBy": "none",
+            "lineageTag": "03a8a0e1-07dd-588b-b00c-f68b9ce8c142",
+            "formatString": "#,0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Budget",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Pilot cost\", \"Amount\"}, {",
+                "        {\"$0\", 0},",
+                "        {\"$500\", 500},",
+                "        {\"$1,000\", 1000},",
+                "        {\"$1,500\", 1500},",
+                "        {\"$2,000\", 2000},",
+                "        {\"$2,500\", 2500},",
+                "        {\"$3,000\", 3000},",
+                "        {\"$3,500\", 3500},",
+                "        {\"$4,000\", 4000},",
+                "        {\"$4,500\", 4500},",
+                "        {\"$5,000\", 5000},",
+                "        {\"$5,500\", 5500},",
+                "        {\"$6,000\", 6000},",
+                "        {\"$6,500\", 6500},",
+                "        {\"$7,000\", 7000},",
+                "        {\"$7,500\", 7500},",
+                "        {\"$8,000\", 8000},",
+                "        {\"$8,500\", 8500},",
+                "        {\"$9,000\", 9000},",
+                "        {\"$9,500\", 9500},",
+                "        {\"$10,000\", 10000},",
+                "        {\"$10,500\", 10500},",
+                "        {\"$11,000\", 11000},",
+                "        {\"$11,500\", 11500},",
+                "        {\"$12,000\", 12000},",
+                "        {\"$12,500\", 12500},",
+                "        {\"$13,000\", 13000},",
+                "        {\"$13,500\", 13500},",
+                "        {\"$14,000\", 14000},",
+                "        {\"$14,500\", 14500},",
+                "        {\"$15,000\", 15000},",
+                "        {\"$15,500\", 15500},",
+                "        {\"$16,000\", 16000},",
+                "        {\"$16,500\", 16500},",
+                "        {\"$17,000\", 17000},",
+                "        {\"$17,500\", 17500},",
+                "        {\"$18,000\", 18000},",
+                "        {\"$18,500\", 18500},",
+                "        {\"$19,000\", 19000},",
+                "        {\"$19,500\", 19500},",
+                "        {\"$20,000\", 20000}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Pilot cost\", type text}, {\"Amount\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Sensitivity",
+        "description": "Independent break-even chart axis, 0% to 20% in 1 percentage point steps.",
+        "lineageTag": "d597e398-b99c-5e3c-a703-861c8d375d1f",
+        "columns": [
+          {
+            "name": "Reduction",
+            "dataType": "double",
+            "sourceColumn": "Reduction",
+            "summarizeBy": "none",
+            "lineageTag": "66ffa7aa-4000-5144-8ad0-be3bbf6c0365",
+            "formatString": "0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sensitivity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table({\"Reduction\"}, {",
+                "        {0},",
+                "        {0.01},",
+                "        {0.02},",
+                "        {0.03},",
+                "        {0.04},",
+                "        {0.05},",
+                "        {0.06},",
+                "        {0.07},",
+                "        {0.08},",
+                "        {0.09},",
+                "        {0.1},",
+                "        {0.11},",
+                "        {0.12},",
+                "        {0.13},",
+                "        {0.14},",
+                "        {0.15},",
+                "        {0.16},",
+                "        {0.17},",
+                "        {0.18},",
+                "        {0.19},",
+                "        {0.2}",
+                "    }),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Reduction\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "1e70a424-091d-59b0-b8c3-a2fe240a2ad0",
+        "fromTable": "Product",
+        "fromColumn": "Category",
+        "fromCardinality": "many",
+        "toTable": "Merchandise",
+        "toColumn": "Category",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "0a491801-5556-5f76-a871-c9acedc3f246",
+        "fromTable": "Risk",
+        "fromColumn": "Category",
+        "fromCardinality": "many",
+        "toTable": "Merchandise",
+        "toColumn": "Category",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Baseline\", \"Lifecycle\", \"Monthly\", \"Merchandise\", \"Product\", \"Risk\", \"Scope\", \"Reduction\", \"Conversion\", \"Budget\", \"Sensitivity\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="360" viewBox="0 0 1080 360" role="img" aria-labelledby="title note">
+<title id="title">Break-even reduction in returned profit exposure</title>
+<desc id="note">The illustrative 5 percent reduction covers an all-store program but falls short for outerwear and jeans alone.</desc>
+<rect width="1080" height="360" rx="16" fill="#f7f7f2"/>
+<g font-family="Arial, sans-serif" fill="#122E36">
+<text x="36" y="44" font-size="14" font-weight="bold" letter-spacing="2" fill="#087764">PILOT ECONOMICS    /    ILLUSTRATIVE SCENARIO</text>
+<text x="36" y="87" font-size="30" font-weight="bold">How much exposure must the program prevent?</text>
+
+<path d="M260.0 139 V260" stroke="#c7d1cf" stroke-width="1.5"/>
+<text x="260.0" y="285" text-anchor="middle" font-size="16" fill="#53686a">0%</text>
+<path d="M500.0 139 V260" stroke="#c7d1cf" stroke-width="1.5"/>
+<text x="500.0" y="285" text-anchor="middle" font-size="16" fill="#53686a">5%</text>
+<path d="M740.0 139 V260" stroke="#c7d1cf" stroke-width="1.5"/>
+<text x="740.0" y="285" text-anchor="middle" font-size="16" fill="#53686a">10%</text>
+<path d="M980.0 139 V260" stroke="#c7d1cf" stroke-width="1.5"/>
+<text x="980.0" y="285" text-anchor="middle" font-size="16" fill="#53686a">15%</text>
+<text x="36" y="174" font-weight="bold" font-size="19">All categories</text>
+<rect x="260" y="157" width="152.6" height="22" rx="5" fill="#087764"/>
+<text x="423.6" y="175" font-size="19" font-weight="bold" fill="#087764">3.18%</text>
+<text x="36" y="235" font-weight="bold" font-size="19">Outerwear + Jeans</text>
+<rect x="260" y="218" width="631.6" height="22" rx="5" fill="#ad5131"/>
+<text x="902.6" y="236" font-size="19" font-weight="bold" fill="#ad5131">13.16%</text>
+<path d="M500.0 139 V260" stroke="#122e36" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="500.0" y="128" font-size="16" text-anchor="middle" font-weight="bold">5% assumed</text>
+<text x="36" y="331" font-size="17" fill="#496269">$10,000 cost   ·   60% of prevented exposure retained as profit   ·   February 2019 – July 2026 exposure base</text>
+</g></svg>

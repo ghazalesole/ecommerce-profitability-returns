@@ -1,0 +1,2 @@
+completed_orders,completed_customers,completed_items,sales,cost,gross_profit,gross_margin_pct,aov,ordered_value,returned_value,return_exposure,item_return_pct,value_return_pct,cancellation_pct,pipeline_items,pipeline_value
+29807,26350,43150,2557327.38,1228544.35,1328783.03,51.96,85.80,10191805.08,1007096.82,524316.76,28.28,28.25,15.01,85548,5081964.96

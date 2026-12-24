@@ -1,0 +1,24 @@
+// Run this query in Power BI Desktop's DAX query view after a refresh.
+// These checks evaluate model calculations in independent filter contexts.
+EVALUATE
+VAR PairScope =
+    TREATAS ( { "Outerwear & Coats + Jeans" }, 'Scope'[Coverage] )
+VAR Focus =
+    TREATAS ( { "Outerwear & Coats", "Jeans" }, 'Merchandise'[Category] )
+VAR July =
+    TREATAS ( { "2026-07" }, 'Monthly'[Month] )
+RETURN
+    ROW (
+        "Gross profit", ROUND ( [Gross profit], 2 ) = 1328783.03,
+        "Status rounding", ROUND ( [Ordered value] - [Status value], 2 ) = 0.01,
+        "Delivered", [All delivered] = 60161,
+        "Returns", [All returned] = 17011,
+        "July orders", CALCULATE ( [Order count], July ) = 1582,
+        "July sales", ROUND ( CALCULATE ( [Sales], July ), 2 ) = 135004.12,
+        "Pair profit", ROUND ( CALCULATE ( [Category profit], Focus ), 2 ) = 306739.01,
+        "Pair exposure", ROUND ( CALCULATE ( [Exposure], Focus ), 2 ) = 126662.38,
+        "Base case", ROUND ( [After pilot cost], 2 ) = 5729.50,
+        "Pair case", ROUND ( CALCULATE ( [After pilot cost], PairScope ), 2 ) = -6200.13,
+        "Zero conversion", CALCULATE ( [Break even], 'Conversion'[Share kept] = "0%" ) = "Unreachable",
+        "Zero spend", CALCULATE ( [Required reduction], 'Budget'[Pilot cost] = "$0" ) = 0
+    )

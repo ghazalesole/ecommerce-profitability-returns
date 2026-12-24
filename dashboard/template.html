@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheLook · Profitability &amp; returns | Ghazale Soleimani</title>
+<meta name="description" content="Explore e-commerce margins, compare category returns and test a $10,000 pilot using synthetic TheLook data. An independent analysis by Ghazale Soleimani.">
+<meta name="theme-color" content="#122e36">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23122e36'/%3E%3Cpath d='M7 24L15 10H21L13 24Z' fill='%238de1be'/%3E%3Cpath d='M16 26L24 12H30L22 26Z' fill='white'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:DM;src:url(data:font/woff;base64,@@400Regular@@) format('woff')}
+@font-face{font-family:DM;src:url(data:font/woff;base64,@@700Bold@@) format('woff');font-weight:700}
+:root{--ink:#122e36;--fg:#18393e;--teal:#087764;--sea:#119780;--mint:#dff3eb;--blue:#355dae;--rust:#a94a2c;--amber:#f3ba75;--paper:#f6f6f1;--mut:#526a6e;--line:#dce4df;--gray:#eff2f1;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.48 DM,Arial,sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0;text-align:inherit}button,select{font-weight:700;transition:background .15s}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #cb8319;outline-offset:2px}
+header{border-bottom:1px solid var(--line);background:white}header>div,main,footer{width:min(1232px,92%);margin:auto}
+.bar,.flex,.end,.nav,.brand,.actions,.legend,.between,.tag,.export,.footlink,.period{display:flex;align-items:center;gap:12px}
+.bar,.between{justify-content:space-between}.bar{height:76px;gap:24px}.brand{gap:10px;font-size:24px;letter-spacing:-1.1px;font-weight:bold}.brand svg{width:36px}.brand small{letter-spacing:0;border-left:1px solid var(--line);padding:4px 0 4px 15px;margin-left:6px}
+.nav{height:100%;gap:26px}.nav button{height:100%;font-size:14px;color:var(--mut);position:relative}.nav button.active,.nav button:hover,.footlink:hover{color:var(--teal)}
+.nav button.active:after{content:'';height:3px;position:absolute;left:0;right:0;bottom:0;background:var(--teal)}
+.actions{gap:8px}.tag,.export,.period,select{font-size:13px;padding:9px 13px;gap:7px;border-radius:9px;border:1px solid var(--line);background:white;white-space:nowrap}
+.export{background:var(--ink);color:white;border-color:var(--ink)}.tag:hover{background:var(--gray)}.export:hover{background:var(--teal)}
+main{padding:30px 0 0}.eyebrow,.kicker{color:var(--teal);text-transform:uppercase;font-weight:bold;font-size:11px;letter-spacing:1.65px;line-height:1.4}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,2.75vw,40px);letter-spacing:-1.45px;line-height:1.14;margin-top:8px}h2{font-size:20px;line-height:1.23;letter-spacing:-.55px}h3{font-size:16px;letter-spacing:-.25px}
+small,.note,footer,.legend,.secondary{color:var(--mut);font-size:13px;font-weight:400}.intro{margin:0 0 22px;align-items:flex-end}.intro p{margin:9px 0 0;color:var(--mut);max-width:800px;font-size:14px}
+.period{font-weight:700;color:var(--fg);background:transparent;border:none;padding:0 0 2px;gap:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(320px,1fr);gap:18px;align-items:stretch;margin-top:18px}
+.card,.stats{background:white;border:1px solid var(--line);border-radius:17px;min-width:0;padding:24px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:19px 0}
+.stat{padding:0 24px;border-right:1px solid var(--line)}.stat:last-child{border:none}.label{font-weight:700;color:var(--mut);font-size:13px;display:block}
+.stat strong,.big{display:block;font-size:clamp(24px,2.25vw,34px);letter-spacing:-1.05px;line-height:1.1;margin:7px 0}
+.stat .note{font-size:12px}.badge{display:inline-block;line-height:1;font-weight:700;padding:5px 7px;font-size:12px;color:var(--teal);background:#e1f5ed;border-radius:6px;margin-right:6px}
+.neg{color:var(--rust)}.badge.neg{background:#ffede3}.pos{color:var(--teal)}.dark{background:var(--ink);color:white;border-color:var(--ink);display:flex;flex-direction:column}
+.dark .kicker,.dark .pos,.dark .footlink{color:#92e1c8}.dark .note,.dark small,.dark .label{color:#bed1d2}.dark .neg{color:#ffc694}.dark h2{margin:8px 0;font-size:23px;letter-spacing:-.6px}
+.dark p{font-size:14px;color:#dbe6e5;line-height:1.6}.dark .row{border-color:#ffffff24}.dark .row strong{font-size:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.row strong{white-space:nowrap}
+.row:last-child{border:none}.divider{height:1px;background:var(--line);margin:18px 0}.footlink{font-size:14px;font-weight:bold;color:var(--teal);gap:6px}.footlink:hover{text-decoration:underline}
+.tabs{display:flex;align-items:stretch;gap:2px;padding:3px;border-radius:9px;background:var(--gray)}.tabs button{border-radius:6px;padding:6px 11px;color:var(--mut);font-size:12px;flex:1;white-space:nowrap;text-align:center}
+.tabs button.active{background:white;box-shadow:0 1px 4px #102d3724;color:var(--ink)}.tabs button:hover{color:var(--teal)}
+.legend{gap:16px;flex-wrap:wrap;margin:11px 0 5px;font-size:12px}.legend span{display:flex;align-items:center;gap:7px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px}.chart{position:relative;width:100%;height:235px;margin:0}
+.chart svg{display:block;overflow:visible}.merch{margin-top:18px}.stack{display:flex;gap:3px;margin:18px 0 15px;height:18px;border-radius:6px;overflow:hidden}
+.stack i{display:block}.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.stages div{font-size:13px}.stages strong{display:block;font-size:18px;margin:3px 0 0 15px;letter-spacing:-.4px}
+.detail{display:flex;justify-content:space-between;align-items:center;gap:9px;min-height:39px;flex-wrap:wrap;padding:10px 13px;border-radius:8px;background:#f2f6f4;font-size:13px}
+.detail span b{padding-left:5px}.detail strong{color:var(--teal)}
+summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:700;padding:12px 0 0}details p{margin:9px 0 2px;line-height:1.55}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;margin:10px 0;font-size:13px}
+th,td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-size:12px;color:var(--mut)}
+.rank{display:grid;grid-template-columns:1.23fr 1.45fr .69fr .57fr;align-items:center;gap:13px;padding:10px 12px;min-height:43px;width:100%;font-size:13px;border-radius:7px}
+.rank>span:nth-last-child(-n+2){text-align:right}.rank .track{background:#eff3f1;border-radius:4px;height:13px;width:100%;overflow:hidden}.rank .track i{display:block;background:#72b8a6;height:100%;border-radius:4px}.rank.sel{background:#e1f3ed;color:#075848}.rank.sel i{background:var(--teal)}.rank:hover{background:#f0f4f2}
+.rank.hd{font-weight:bold;font-size:12px;color:var(--mut);margin-top:8px}.rank span:last-child{font-weight:400}.rank em{color:var(--mut);font-style:normal;padding-right:5px}
+.ranked{display:flex;flex-direction:column;gap:2px}.sidegap{margin-top:auto;padding-top:18px}.callout{background:#e5f2eb;padding:15px 19px;border-radius:12px;font-size:14px;color:#18483f}
+.scenario{grid-template-columns:minmax(300px, .82fr) minmax(0,1.58fr)}.ctrl{display:block;margin-top:22px;font-size:14px;font-weight:bold}.ctrl output{font-size:18px;color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);height:16px;margin:11px 0 3px}.controlpanel select{width:100%;font-size:14px;margin-top:7px}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:19px;background:var(--ink);color:white;border-radius:11px;margin-bottom:22px}.result small{color:#c7d9d7}.result .big{font-size:clamp(22px,2.1vw,31px)}.result .pos{color:#92e1c8}.result .neg{color:#ffc694}
+.heat{display:grid;grid-template-columns:45px repeat(5,1fr);gap:4px;align-items:stretch;margin:13px 0;font-size:13px}
+.heat>*{padding:10px 4px;text-align:center;border-radius:6px}.heat span{color:var(--mut);font-size:12px;padding:8px 2px;font-weight:bold}.heat button.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.heat button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.heat button{font-weight:700}.heat .yAxis{padding-left:0;text-align:left}
+footer{justify-content:space-between;border-top:1px solid var(--line);margin-top:25px;padding:18px 0 28px;gap:12px;font-size:12px}
+dialog{color:var(--ink);border:none;border-radius:18px;padding:28px;width:min(570px,92%);max-height:85vh;line-height:1.6;box-shadow:0 12px 70px #00141440}dialog::backdrop{background:#061d2470}
+dialog p{margin:12px 0;color:var(--mut);font-size:14px}dialog h3{margin-top:20px}dialog .download{padding:12px 14px;border:1px solid var(--line);border-radius:8px;display:flex;justify-content:space-between;width:100%;margin-top:7px;align-items:center}dialog .download:hover{background:var(--mint)}
+@media(max-width:1080px){.brand small{display:none}.nav{gap:18px}.bar{gap:16px}.grid{grid-template-columns:minmax(0,1.6fr) minmax(295px,1fr)}.scenario{grid-template-columns:310px minmax(0,1fr)}.card{padding:19px}.stat{padding:0 16px}.rank{grid-template-columns:1.4fr 1fr .77fr .67fr;gap:8px}.detail{font-size:12px}}
+@media(max-width:885px){.bar{flex-wrap:wrap;height:auto;gap:5px;padding-top:12px}.nav{order:3;width:100%;height:46px;justify-content:space-between;max-width:450px}.grid,.scenario{grid-template-columns:1fr}.intro{flex-wrap:wrap}.intro .period{font-size:12px}.stats{grid-template-columns:1fr 1fr;row-gap:20px}.stat:nth-child(2){border:none}.stages{grid-template-columns:repeat(3,1fr)}.rank{grid-template-columns:1.3fr 1.1fr .8fr .6fr}.chart{height:214px}.flex{flex-wrap:wrap}footer{flex-wrap:wrap}.controlpanel .ctrl{margin-top:12px}main{padding-top:22px}}
+@media(max-width:560px){.tag,.export{padding:8px 10px;font-size:12px}.nav{gap:5px}.nav button{font-size:13px}.brand{font-size:21px;gap:6px}.brand svg{width:30px}.intro{margin-bottom:15px}.intro p{font-size:13px}.intro select{width:100%}.stats{row-gap:15px;padding:15px 0}.stat{padding:0 12px}.stat .note{font-size:11px}.stat .label,.label{font-size:12px}.stat strong{font-size:23px}.badge{display:block;width:fit-content;margin-bottom:4px}.card{padding:15px;border-radius:13px}.between{flex-wrap:wrap}.card h2{font-size:18px}.chart{height:183px}.detail{display:grid;grid-template-columns:1fr 1fr;gap:5px}.detail span b{padding-left:2px}.detail,.rank,.rank.hd{font-size:11px}.rank{grid-template-columns:1.5fr .73fr .86fr .75fr;gap:5px;padding:8px 3px}.rank .track{height:9px}.stages{grid-template-columns:repeat(2,1fr)}.stages strong{font-size:16px}.heat{font-size:10px;grid-template-columns:30px repeat(5,1fr);gap:3px}.heat button{padding:10px 0}.heat span{font-size:10px}.result{padding:12px;gap:5px}.result small{font-size:11px;display:block;min-height:32px}.result .big{font-size:19px}.actions{gap:4px}.kicker,.eyebrow{font-size:10px}.period{white-space:normal}.nav button{min-height:44px}.tag svg{display:none}}
+@media print{header,.footlink,.actions,.nav,footer button{display:none}.card,.stats{break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.grid{grid-template-columns:1.7fr 1fr}main{width:98%}}
+
+/* Consistent spacing on displays with older flexbox support. */
+.nav,.brand,.actions,.legend,.legend span,.tag,.export,.period,.footlink{gap:0}
+.nav button+button{margin-left:26px}.brand svg{margin-right:9px}.actions>*+*{margin-left:8px}
+.tag svg,.export svg,.period svg,.legend .dot{margin-right:7px}.legend span{margin-right:17px;margin-bottom:3px}.footlink span{margin-left:6px}
+.rank.hd>span:nth-child(3)::first-letter{text-transform:uppercase}
+@media(max-width:1080px){.nav button+button{margin-left:16px}}
+@media(max-width:885px){.nav button+button{margin-left:0}.period{margin-top:6px}.intro{row-gap:3px}}
+@media(max-width:560px){.brand svg{margin-right:5px}.actions>*+*{margin-left:5px}.legend span{margin-right:12px}.legend .dot{margin-right:5px}.result .big{font-size:clamp(16px,4.9vw,22px)}.card .between h2{margin:0 6px 5px 0}.detail span{white-space:normal}}
+@media(max-width:365px){.bar{gap:0}.actions .export svg{display:none}.nav button{font-size:12px}.rank{font-size:10px}.rank em{display:none}.heat button{font-size:9px}.heat span{font-size:9px}.heat{gap:2px}.stat{padding:0 9px}.stat strong{font-size:20px}.detail{font-size:10px}}
+footer a{color:var(--teal);font-weight:bold;text-decoration:none}
+footer a:hover,footer a:focus{text-decoration:underline}
+footer .sources{display:flex;gap:16px}
+@media(max-width:885px){footer .sources{width:100%;padding:4px 0}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#122e36"/><path d="M7 24L15 10H21L13 24Z" fill="#8de1be"/><path d="M16 26L24 12H30L22 26Z" fill="#fff"/></svg>TheLook<small>Commerce analytics</small></div>
+<nav class="nav" aria-label="Report pages"></nav>
+<div class="actions"><button class="tag" id="guide"><svg viewBox="0 0 20 20" width="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 9v5M10 5v2"/></svg>Method</button>
+<button class="export" id="export"><svg viewBox="0 0 20 20" width="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M2 12v5h16v-5"/></svg>Data</button></div>
+</div></header>
+<main id="main"></main>
+<footer class="between"><span>Ghazale Soleimani &nbsp; / &nbsp; Independent analysis</span><span class="sources"><a href="TheLook_Case_Study.pdf">Case study (PDF)</a><a href="https://github.com/ghazalesole/ecommerce-profitability-returns">Source on GitHub</a></span><span>Google TheLook · Synthetic data · Snapshot of 12 Aug 2026 · USD</span></footer>
+<dialog id="dialog" aria-labelledby="dt"><div class="between"><h2 id="dt"></h2><button class="tag" onclick="document.getElementById('dialog').close()">Close</button></div><div id="db"></div></dialog>
+<noscript>Enable JavaScript to use this offline dashboard.</noscript>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const D=JSON.parse(document.querySelector('#data').textContent), O=D.overview[0], T=D.top, G=D.growth, M=D.monthly;
+const $=id=>document.getElementById(id), root=$('main'), money=(v,n=0)=>(v<0?'−':'')+'$'+num(Math.abs(v),n), num=(v,n=0)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}), sign=v=>v>0?'+':'', pct=(n,d=2)=>num(n,d)+'%', pp=n=>sign(n)+num(n,2)+' pp', cat=r=>r.category==='Fashion Hoodies & Sweatshirts'?'Hoodies & Sweatshirts':r.category;
+const colors=['#31565e','#087764','#87b5ad','#d6a964','#af5940'], pages=['Overview','Products','Returns','Simulator'];
+const state={view:0,rate:false,month:11,sort:[0,0],index:[0,0],scope:0,cut:5,keep:60,cost:10000};
+const stat=(label,amt,desc)=>`<div class="stat"><span class="label">${label}</span><strong>${amt}</strong><div class="note">${desc}</div></div>`,
+badge=(v,unit=false)=>`<b class="badge ${v<0?'neg':''}">${unit?pp(v):sign(v)+pct(v,1)}</b>`,
+row=(label,v,cls='')=>`<div class="row"><span>${label}</span><strong class="${cls}">${v}</strong></div>`,
+go=(i,txt)=>`<button class="footlink" onclick="page(${i})">${txt} <span aria-hidden="true">→</span></button>`,
+titles=(title,note,period='Feb 2019 – Jul 2026')=>`<div class="between intro"><div><div class="eyebrow">Profitability &amp; returns &nbsp; / &nbsp; 0${state.view+1} &nbsp; ${pages[state.view]}</div><h1>${title}</h1><p>${note}</p></div><span class="period"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="16" height="14" rx="3"/><path d="M2 9h16M6 2v5M14 2v5"/></svg>${period}</span></div>`;
+function page(index, updateURL=true){
+ state.view=index;
+ if(updateURL && location.protocol!=='file:'){
+   const hash='#'+pages[index].toLowerCase();
+   if(location.hash!==hash)history.pushState(null,'',hash);
+ }
+ document.querySelector('.nav').innerHTML=pages.map((s,i)=>`<button ${index===i?'class="active" aria-current="page"':''} onclick="page(${i})">${s}</button>`).join('');
+ [overview,()=>ranks(false),()=>ranks(true),sim][index]();window.scrollTo(0,0)
+}
+function overview(){
+ const c=G.current,p=G.prior, delta=c.gross_profit-p.gross_profit;
+ root.innerHTML=titles('Profit nearly doubled. Margin held steady.','Sales growth accounted for the increase in gross profit. Merchandise costs rose at nearly the same pace as sales.','Jan–Jul 2026 vs. Jan–Jul 2025')+
+ `<section class="stats">${stat('Completed sales',money(c.sales),badge(100*(c.sales/p.sales-1))+'vs. '+money(p.sales))}
+ ${stat('Merchandise cost',money(c.sales-c.gross_profit),badge(100*((c.sales-c.gross_profit)/(p.sales-p.gross_profit)-1))+'vs. '+money(p.sales-p.gross_profit))}
+ ${stat('Gross profit',money(c.gross_profit),badge(100*(c.gross_profit/p.gross_profit-1))+'vs. '+money(p.gross_profit))}
+ ${stat('Gross margin',pct(c.margin*100),badge(100*(c.margin-p.margin),true)+'vs. '+pct(p.margin*100))}</section>
+ <section class="grid"><article class="card"><div class="between"><h2>Monthly performance</h2><div class="tabs"><button id="values" onclick="chart(false)">Dollars</button><button id="rates" onclick="chart(true)">Rates</button></div></div>
+ <div class="legend" id="key"></div><div class="chart" id="chart" tabindex="0" role="slider" aria-label="Month, use arrow keys to select" aria-valuemin="1" aria-valuemax="12"></div>
+ <div id="detail" class="detail"></div>
+ <details><summary>View all 12 months</summary><div class="scroll"><table><thead><tr><th>Month</th><th>Orders</th><th>Sales</th><th>Profit</th><th>Margin</th><th>Item returns</th><th>Sales YoY</th></tr></thead><tbody>${M.map(r=>`<tr><td>${r.month}</td><td>${num(r.completed_orders)}</td><td>${money(r.sales,2)}</td><td>${money(r.gross_profit,2)}</td><td>${pct(r.gross_margin_pct)}</td><td>${pct(r.item_return_pct)}</td><td>${pct(r.yoy_pct)}</td></tr>`).join('')}</tbody></table></div></details>
+ </article>
+ <aside class="card dark"><div class="kicker">Year-over-year change &nbsp; / &nbsp; Jan–Jul</div><div class="big" style="margin-top:13px">+${money(delta)}</div><p>Additional gross profit in 2026</p>
+ <div style="margin:12px 0 16px">${row('Higher sales at prior margin','+'+money(G.sales_effect),'pos')}${row('Change in margin',money(G.margin_effect),'neg')}</div>
+ <p>Keeping last year’s margin would have added another ${money(-G.margin_effect)}. Before expanding an assortment, check how much profit each category earns per sale.</p>
+ <div class="sidegap">${go(1,'Compare product categories')}</div></aside></section>
+ <article class="card merch"><div class="between"><h2>Merchandise value by status</h2><span class="note">Feb 2019 – Jul 2026 &nbsp; · &nbsp; ${money(O.ordered_value,2)} ordered</span></div>
+ <div class="stack">${D.status.map((r,i)=>`<i style="width:${r.merchandise_value/O.ordered_value*100}%;background:${colors[i]}" title="${r.status} · ${money(r.merchandise_value,2)}"></i>`).join('')}</div>
+ <div class="stages">${D.status.map((r,i)=>`<div><span class="dot" style="background:${colors[i]}"></span> &nbsp;${r.status} · ${pct(r.merchandise_value/O.ordered_value*100,1)}<strong>${money(r.merchandise_value)}</strong></div>`).join('')}</div>
+ <details><summary>Full-period totals and accounting checks</summary><p>${num(O.completed_orders)} completed orders generated ${money(O.sales,2)} in sales, ${money(O.gross_profit,2)} in merchandise profit and a ${pct(O.gross_margin_pct)} gross margin. The average completed order was ${money(O.aov,2)}.</p>
+ <p>Processing and shipped items account for ${money(O.pipeline_value,2)} of open value. Recorded statuses describe the synthetic snapshot. They cannot establish a fulfillment delay.</p>
+ <p class="note">Displayed status amounts add up to one cent less than the overall total because each was rounded separately. The original overall total is preserved.</p></details></article>`;
+ chart(state.rate)
+}
+const months=['Aug 2025','Sep 2025','Oct 2025','Nov 2025','Dec 2025','Jan 2026','Feb 2026','Mar 2026','Apr 2026','May 2026','Jun 2026','Jul 2026'];
+function chart(rate){
+ if(state.view!==0)return;
+ state.rate=rate;
+ for(const id of ['values','rates']){const on=(id==='rates')===rate;$(id).className=on?'active':'';$(id).setAttribute('aria-pressed',on)}
+ const C=$('chart'), w=C.clientWidth,h=C.clientHeight,min=rate?20:0,max=rate?60:150000, left=rate?36:46,end=w-12,base=h-30,top=17, x=i=>left+(end-left)*i/11, y=v=>base-(base-top)*(v-min)/(max-min);
+ const series=rate?['gross_margin_pct','item_return_pct']:['sales','gross_profit'],labels=rate?['Gross margin','Item return rate']:['Completed sales','Gross profit'],colors=rate?['#087764','#ac5332']:['#087764','#4665ab'];
+ $('key').innerHTML=labels.map((n,i)=>`<span><i class="dot" style="background:${colors[i]}"></i>${n}</span>`).join('')+'<span>Aug 2025 – Jul 2026</span>';
+ let svg=`<svg width="100%" height="100%" aria-hidden="true" font-size="${w<460?10:11}" fill="#53676b"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#199975" stop-opacity=".17"/><stop offset="1" stop-color="#199975" stop-opacity="0"/></linearGradient></defs>`;
+ for(let t of (rate?[20,30,40,50,60]:[0,30000,60000,90000,120000,150000]))svg+=`<path d="M${left} ${y(t)}H${end}" stroke="#dde6e1" stroke-dasharray="3 3"/><text x="${left-8}" y="${y(t)+4}" text-anchor="end">${rate?t+'%':t?'$'+t/1000+'k':'$0'}</text>`;
+ M.forEach((r,i)=>{if(w>448||[0,2,4,6,8,11].includes(i))svg+=`<text x="${x(i)}" y="${base+20}" text-anchor="middle">${months[i].slice(0,3)}</text>`});
+ series.forEach((field,k)=>{
+  const path=M.map((r,i)=>(i?'L':'M')+x(i)+' '+y(r[field])).join(' ');
+  if(!k&&!rate)svg+=`<path d="${path}V${base}H${left}Z" fill="url(#fill)"/>`;
+  svg+=`<path d="${path}" stroke="${colors[k]}" stroke-width="2.6" stroke-linejoin="round" fill="none"/>`;
+  M.forEach((r,i)=>svg+=`<circle cx="${x(i)}" cy="${y(r[field])}" r="3.2" fill="${colors[k]}" stroke="white" stroke-width="1.1"/>`);
+ });
+ C.innerHTML=svg+'<g id="mark"></g></svg>';
+ const hover=i=>{
+   state.month=i;const r=M[i];C.setAttribute('aria-valuenow',i+1);
+   $('mark').innerHTML=`<path d="M${x(i)} ${top}V${base}" stroke="#51756a" stroke-dasharray="3 3"/>`+series.map((field,k)=>`<circle cx="${x(i)}" cy="${y(r[field])}" r="5" fill="${colors[k]}" stroke="white" stroke-width="2"/>`).join('');
+   $('detail').innerHTML=`<strong>${months[i]}</strong>`+series.map((field,k)=>`<span>${labels[k]}<b>${rate?pct(r[field]):money(r[field])}</b></span>`).join('')+`<span>Orders<b>${num(r.completed_orders)}</b></span>`;
+   C.setAttribute('aria-valuetext',$('detail').innerText.replace(/\n/g,' '));
+ };
+ C.onpointermove=C.onpointerdown=e=>hover(Math.min(11,Math.max(0,Math.round((e.clientX-C.getBoundingClientRect().left-left)*11/(end-left)))));
+ C.onkeydown=e=>{const k=e.key;if(['ArrowLeft','ArrowRight','Home','End'].includes(k)){e.preventDefault();hover(k==='Home'?0:k==='End'?11:Math.max(0,Math.min(11,state.month+(k==='ArrowLeft'?-1:1))))}};
+ hover(state.month)
+}
+window.addEventListener('resize',()=>chart(state.rate));
+
+const pairName='Outerwear & Coats + Jeans';
+function others(r){
+ const delivered=r.completed_items+r.returned_items, allReturns=D.status.find(row=>row.status==='Returned').items,
+       rest=(allReturns-r.returned_items)/(O.completed_items+allReturns-delivered);
+ return {delivered,rate:100*r.returned_items/delivered,other:100*rest,gap:100*(r.returned_items/delivered-rest)}
+}
+function ranks(risk){
+ const kind=+risk, data=risk?D.returns:D.products, active=state.sort[kind], chosen=state.index[kind],fields=risk?['return_exposure','item_return_pct','gap']:['gross_profit','gross_margin_pct','sales'],labels=risk?['Exposure','Item return rate','Gap vs. rest']:['Gross profit','Gross margin','Sales'];
+ const enriched=data.map((r,i)=>({...r,i,...(risk?others(r):{})})), metric=fields[active], sorted=enriched.slice().sort((a,b)=>b[metric]-a[metric]), max=Math.max(...sorted.map(r=>Math.abs(r[metric])));
+ const r=enriched[chosen];
+ root.innerHTML=(risk?
+ titles('Return exposure is concentrated. Rates are close.','Outerwear and Jeans together had a 29.07% item return rate, compared with 28.17% across all other categories.')+
+ `<div class="stats">${stat('Returned items','17,011','Of 60,161 delivered')}${stat('Store return rate',pct(O.item_return_pct),'Items returned ÷ delivered')}${stat('Profit exposure',money(O.return_exposure),'Across all 26 categories')}${stat('Two leading categories',money(T.exposure),pct(T.exposure_share*100)+' of total exposure')}</div>`:
+ titles('Outerwear leads on profit. Jeans sell more units.','Jeans sold 711 more items, but Outerwear & Coats earned '+money(D.products[0].gross_profit-D.products[1].gross_profit)+' more gross profit.')+
+ `<div class="stats">${stat('Completed sales',money(O.sales),num(O.completed_orders)+' completed orders')}${stat('Gross profit',money(O.gross_profit),'Sales less inventory cost')}${stat('Store gross margin',pct(O.gross_margin_pct),money(O.aov,2)+' average order')}${stat('Top two profit share',pct(T.profit_share*100),'Outerwear & Coats and Jeans')}</div>`)+
+ `<section class="grid"><article class="card"><div class="between"><h2>${risk?'Top 10 by return exposure':'Top 10 by gross profit'}</h2><select aria-label="Sort categories by" id="sort">${labels.map((s,i)=>`<option value="${i}" ${active===i?'selected':''}>Sort by ${s.toLowerCase()}</option>`).join('')}</select></div>
+ <div class="rank hd"><span>Category</span><span>${active===2&&risk?'Absolute gap':'Relative size'}</span><span>${risk&&active===1?'Rate':labels[active].replace('Gross ','')}</span><span>${risk?(active?'Exposure':'Rate'):(active===1?'Profit':'Margin')}</span></div>
+ <div class="ranked">${sorted.map((c,i)=>`<button type="button" aria-pressed="${c.i===chosen}" title="${c.category}" class="rank ${c.i===chosen?'sel':''}" onclick="choose(${kind},${c.i})">
+ <span><em>${String(i+1).padStart(2,'0')}</em> ${cat(c)}</span><span class="track"><i style="width:${100*Math.abs(c[metric])/max}%;${c[metric]<0?'background:#dca07a':''}"></i></span>
+ <span>${metric==='gap'?pp(c.gap):active===1?pct(c[metric]):money(c[metric])}</span><span>${risk?(active?money(c.return_exposure):pct(c.item_return_pct)):(active===1?money(c.gross_profit):pct(c.gross_margin_pct))}</span>
+ </button>`).join('')}</div>
+ <p class="note" style="margin-top:15px">Select a category for detail. Sorting covers the 10 saved ${risk?'exposure':'profit'} leaders out of 26 categories. ${risk?'The gap compares each category with all other delivered items.':'Order counts can overlap across categories.'}</p></article>
+ <aside class="card dark"><div class="kicker">Selected category</div><h2>${r.category}</h2>
+ ${risk?`<div class="big">${money(r.return_exposure,2)}</div><small>Gross profit tied to returned items</small>
+ <div style="margin-top:12px">${row('Returned / delivered',num(r.returned_items)+' / '+num(r.delivered))}${row('Item return rate',pct(r.rate))}${row('All other categories',pct(r.other))}${row('Rate gap',pp(r.gap),r.gap>0?'neg':'pos')}${row('Exposure per return',money(r.return_exposure/r.returned_items,2))}</div>
+ <p style="margin-top:14px">This gap describes the snapshot. Check a common 30-day return window and product mix before attributing it to fit or quality.</p>
+ <div class="sidegap"><button class="footlink" onclick="state.scope=${chosen+2};page(3)">Model this category →</button></div>`:
+ `<div class="big">${money(r.gross_profit,2)}</div><small>Gross profit · ${pct(100*r.gross_profit/O.gross_profit)} of all store profit</small>
+ <div style="margin-top:12px">${row('Completed sales',money(r.sales,2))}${row('Items sold',num(r.completed_items))}${row('Gross profit per item',money(r.gross_profit/r.completed_items,2))}${row('Gross margin',pct(r.gross_margin_pct))}${row('Item return rate',pct(r.item_return_pct))}</div>
+ <p style="margin-top:14px">The category earned ${money(r.gross_profit/r.sales*100,2)} in gross profit per $100 sold, compared with ${money(O.gross_profit/O.sales*100,2)} storewide.</p>
+ <div class="sidegap">${go(2,'Review return exposure')}</div>`}
+ </aside></section><div class="callout" style="margin-top:18px">${risk?'<b>Where to start</b> &nbsp; Review Outerwear return reasons first. Each return carries about $81 in gross profit exposure, against $45 for Jeans. Keep both categories in stock while testing.':'<b>Assortment decision</b> &nbsp; Compare unit volume and margin together. Suits & Sport Coats made a 59.92% margin on 1,196 items, while Jeans earned more total profit at 46.59% on 2,910 items.'}</div>`;
+ $('sort').onchange=e=>{state.sort[kind]=+e.target.value;ranks(risk);$('sort').focus({preventScroll:true})}
+}
+function choose(kind,index){state.index[kind]=index;ranks(!!kind);document.querySelector('.rank.sel').focus({preventScroll:true})}
+const scopes=[['All categories',O.return_exposure],[pairName,T.exposure],...D.returns.map(r=>[r.category,r.return_exposure])];
+function sim(){
+ root.innerHTML=titles('What can a returns pilot afford to spend?','Test a change in returned gross profit exposure over the full historical period. All assumptions are editable.','Illustration · Feb 2019 – Jul 2026')+
+ `<section class="grid scenario"><div class="card controlpanel"><div class="between"><h2>Assumptions</h2><button id="reset" class="tag">Reset</button></div>
+ <label for="scope" class="ctrl">Eligible merchandise</label>
+ <select id="scope">${scopes.map(([n],i)=>`<option value="${i}" ${i===state.scope?'selected':''}>${n}</option>`).join('')}</select><div class="note" id="scopeVal" style="margin-top:7px"></div>
+ ${[['cut','Exposure prevented',20,1,'Relative reduction in the selected exposure.'],['keep','Share kept as sales',100,5,'Of prevented exposure, how much converts to kept sales?'],['cost','Program cost',20000,500,'One cost for the entire modeled period.']].map(([k,label,max,step,desc])=>
+ `<label class="ctrl" for="${k}"><span class="between">${label}<output id="${k}v" for="${k}"></output></span><input id="${k}" type="range" value="${state[k]}" min="0" max="${max}" step="${step}"><small>${desc}</small></label>`).join('')}
+ <details><summary>Calculation and limitations</summary><p class="note">Multiply eligible exposure by the prevented fraction and the kept-sales share, then subtract the program cost. This assumes proportional margins. Refunds, resale, recovery, logistics, conversion changes and operating costs are unknown. This scenario estimates a gross contribution after one modeled cost. It cannot establish realized savings or net profit.</p></details>
+ </div><div class="card">
+ <div class="result" aria-live="polite" id="result"></div>
+ <div class="between"><h2>Contribution after cost</h2><small>USD · full period</small></div>
+ <p class="note" style="margin-top:7px">Columns show exposure prevented. Rows show the share kept as sales. Choose any cell to apply both assumptions.</p>
+ <div class="heat" id="heat"></div><div id="takeaway" class="callout"></div>
+ </div></section>
+ <article class="card merch"><h2>Before committing budget</h2><p style="margin-top:8px">Randomly assign eligible visitors to the current product page or an improved sizing guide. Track gross profit per assigned visitor, conversion and 30-day item returns. Allow every delivery the same follow-up time and review program costs before expanding.</p></article>`;
+ ['scope','cut','keep','cost'].forEach(k=>$(k).oninput=()=>{state[k]=+$(k).value;recalc()});
+ $('reset').onclick=()=>{Object.assign(state,{scope:0,cut:5,keep:60,cost:10000});sim();$('reset').focus({preventScroll:true})};
+ recalc()
+}
+function recalc(){
+ const {scope,cut,keep,cost}=state, exposure=scopes[scope][1], benefit=exposure*cut*keep/10000, effect=benefit-cost, hurdle=!cost?0:keep?10000*cost/(exposure*keep):Infinity;
+ $('scopeVal').textContent=money(exposure,2)+' in historical exposure';
+ for(const id of ['cut','keep','cost'])$(id+'v').textContent=id==='cost'?money(cost):pct(state[id],0);
+ const required=hurdle>100?'Unreachable':pct(hurdle);
+ $('result').innerHTML=`<div><small>Profit retained</small><b class="big">${money(benefit)}</b></div><div><small>After cost</small><b class="big ${effect>=0?'pos':'neg'}">${sign(effect)+money(effect)}</b></div><div><small>Break-even reduction</small><b class="big">${required}</b></div>`;
+ const cuts=[3,5,10,15,20];let grid='<span>↓ / →</span>'+cuts.map(n=>`<span>${n}%</span>`).join('');
+ for(const k of [100,80,60,40,20]){
+  grid+=`<span class="yAxis">${k}%</span>`;
+  for(const c of cuts){
+   const v=exposure*c*k/10000-cost,match=c===cut&&k===keep;
+   grid+=`<button class="${match?'sel':''}" aria-pressed="${match}" aria-label="${k}% kept, ${c}% prevented, contribution ${money(v,2)}" title="${money(v,2)}" style="background:${v>0?(v>=10000?'#a5dfc9':'#d2efdf'):v===0?'#edf0ed':v<=-5000?'#f4d2bd':'#fceadc'};color:${v<0?'#87371f':'#114437'}" onclick="apply(${k},${c})">${money(v)}</button>`;
+  }
+ }
+ $('heat').innerHTML=grid;
+ $('takeaway').innerHTML=`<b>${effect<0?'Below break-even.':effect>0?'Above break-even.':'At break-even.'}</b> ${money(benefit,2)} is the most this scenario supports in program costs. ${hurdle>100?'At this kept-sales share, even preventing all exposure cannot cover the cost.':hurdle>20?'The required reduction exceeds the 20% slider range.':'Validate the assumptions on the eligible audience before setting a budget.'}`;
+}
+function apply(k,c){$('keep').value=state.keep=k;$('cut').value=state.cut=c;recalc();document.querySelector('.heat .sel').focus({preventScroll:true})}
+function show(title,html){$('dt').textContent=title;$('db').innerHTML=html;$('dialog').showModal()}
+$('guide').onclick=()=>show('How to read the figures',`<p>This independent case uses Google’s synthetic TheLook data. The dashboard draws on archived SQL results and an Excel pivot. The original six tables were unavailable for a new run.</p>
+<h3>Time windows</h3><p>Orders use the parent order creation date. The full period runs from February 2019 through July 2026. The monthly chart covers the latest 12 saved months. To compare January–July across years, subtract August–December 2025 from 2025’s annual totals. The 2026 pivot covers seven months. Rounded monthly profits sum to one cent more than the 2026 pivot.</p>
+<h3>Merchandise profit</h3><p>Completed sales less inventory-unit cost excludes operating expenses. The growth comparison applies the prior margin to the sales change, then applies the margin change to current sales. It does not identify price or volume effects separately.</p>
+<h3>Returns and coverage</h3><p>Item return rate equals returned items divided by returned plus completed items. Exposure is sale price less inventory cost on returned items. Refund and resale outcomes are unavailable. The two category tables have different top-ten lists. Each rate gap compares the selected category with every other category using store totals. Recent orders have had less time to return.</p>
+<h3>Simulation</h3><p>All scenarios apply to the entire archived period. A narrower pilot should use its own eligible exposure and costs. The assumptions are illustrative. No experiment has been run.</p>`);
+$('export').onclick=()=>show('Data behind the report','<p>Download the archived summary tables as CSV. Rates in columns ending in _pct are percentages. Raw transactions are excluded.</p>'+Object.entries({overview:'Full-period KPIs',monthly:'Monthly results · 12 months',annual:'Yearly totals · partial 2019 and 2026',products:'Top 10 categories by gross profit',returns:'Top 10 categories by return exposure',status:'Merchandise value by status'}).map(([k,label])=>`<button class="download" onclick="download('${k}')">${label}<span>↓ CSV</span></button>`).join(''));
+function download(k){
+ const rows=D[k],cols=Object.keys(rows[0]),wrap=s=>'"'+String(s).replace(/"/g,'""')+'"';
+ const csv=[cols,...rows.map(r=>cols.map(c=>r[c]))].map(a=>a.map(wrap).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='TheLook_'+k+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function route(){
+ const current=pages.findIndex(label=>'#'+label.toLowerCase()===location.hash.toLowerCase());
+ page(Math.max(0,current),false)
+}
+window.addEventListener('popstate',route);
+route();
+document.fonts.ready.then(()=>chart(state.rate))
+</script>
+<script type="text/plain" id="font-license">@@LICENSE@@</script>
+</body></html>
