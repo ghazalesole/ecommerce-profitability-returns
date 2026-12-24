@@ -56,9 +56,13 @@ def check_extract(data):
     assert first[3] - sum(row[3] for row in data["Lifecycle"]) == Decimal("0.01")
     pair = sum(r[4] for r in data["Risk"] if r[0] in {"Jeans", "Outerwear & Coats"})
     assert pair == Decimal("126662.38")
-    for exposure, expected in ((first[6], "5729.50"), (pair, "-6200.13")):
+    for exposure, expected, threshold in (
+        (first[6], "5729.50", "3.18"), (pair, "-6200.13", "13.16")
+    ):
         net = exposure * Decimal("0.05") * Decimal("0.60") - 10000
         assert net.quantize(Decimal("0.01")) == Decimal(expected)
+        required_pct = 100 * Decimal(10000) / (exposure * Decimal("0.60"))
+        assert round(required_pct, 2) == Decimal(threshold)
 
 
 def check_model(model, tables):
@@ -71,9 +75,14 @@ def check_model(model, tables):
             for tab, field in re.findall(r"(?:'([^']+)')?\[([^\]]+)\]", m["expression"]):
                 assert field in (fields[tab] if tab else measures), (m["name"], tab, field)
     rels = model["relationships"]
+    assert len(rels) == 2
     assert {(r["fromTable"], r["toTable"]) for r in rels} == {
         ("Product", "Merchandise"), ("Risk", "Merchandise")}
     for r in rels:
+        assert r.get("isActive", True) is True
+        assert r["crossFilteringBehavior"] == "oneDirection"
+        assert (r["fromCardinality"], r["toCardinality"]) == ("many", "one")
+        assert r["fromColumn"] == r["toColumn"] == "Category"
         for end in ("from", "to"):
             assert r[end + "Column"] in fields[r[end + "Table"]]
     return fields, measures

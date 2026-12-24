@@ -258,7 +258,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "2L"
                 }
               }
             },
@@ -370,7 +370,7 @@
       "total": [
         {
           "properties": {
-            "show": {
+            "totals": {
               "expr": {
                 "Literal": {
                   "Value": "false"

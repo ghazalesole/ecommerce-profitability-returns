@@ -1,43 +1,66 @@
 # Profitability and returns in Power BI
 
-Open **TheLook.pbip** in Power BI Desktop on Windows. Keep both adjacent folders in place. Select **Home → Refresh** to load the tables. The model includes its own Power Query inputs. Opening the project requires no credentials, network connection to the data source or edits to local paths. Use a short extraction path on Windows.
+[**Download project ZIP**](https://github.com/ghazalesole/ecommerce-profitability-returns/archive/refs/heads/main.zip) · [Live browser dashboard](https://ghazalesole.github.io/ecommerce-profitability-returns/) · [DAX checks](QA.dax) · [Case study](../docs/TheLook_Case_Study.pdf)
 
-This is a Power BI project in source form. The report uses PBIR and the semantic model uses TMSL. The package has passed static checks. Loading, visual rendering and DAX execution still need a Power BI Desktop check. Save a local PBIX from Desktop if a single-file copy is needed.
+**Can a $10,000 returns pilot pay for itself?** At a 5% relative reduction and 60% conversion to kept sales, the model shows a $5,730 surplus storewide. Restricting the pilot to Outerwear & Coats and Jeans leaves a $6,200 shortfall. Both scenarios use the full historical period.
 
-## Follow the decision
+To open the report on Windows, extract the ZIP to a short path, open `powerbi/TheLook.pbip` in Power BI Desktop and select **Home → Refresh**. Keep the report and semantic model folders alongside the project file. Power Query loads the embedded tables without credentials or external data connections.
 
-| Page | Try this | What to check |
-|---|---|---|
-| Executive | Select July 2026 in the detail table. | The two trend lines show completed sales and gross profit. The four top cards and the status chart retain the full historical window. |
-| Products | Select Jeans on the profit chart. | Gross profit is $132,599.21 on sales of $284,607.41. The category margin is 46.59%. |
-| Returns | Select Outerwear & Coats on the exposure chart. | Exposure is $72,430.63 and the item rate is 28.79%. Compare the category with every other delivered item before prioritizing it. |
-| Simulator | Switch the scope from all categories to Outerwear & Coats + Jeans. | The same assumptions change the outcome after pilot cost from $5,729.50 to −$6,200.13. Check the break-even thresholds below. |
+## Report pages
 
-The business question is whether a pilot could plausibly cover its cost. The simulator applies a relative reduction to the selected amount of gross profit associated with returned merchandise. It then assumes some avoided returns convert to sales that customers keep. This is a proportional scenario over the full reporting window. It gives no estimate of actual cash losses, future lift or annual savings.
+[Executive](#executive) · [Products](#products) · [Returns](#returns) · [Simulator](#simulator) · [Validation](#validation)
+
+These captures show the [Desktop version used for validation](https://github.com/ghazalesole/ecommerce-profitability-returns/tree/f7e17e2776b41142ee7dcb3d9ea41f5eda24d3b6/powerbi). Products and Returns each show a selected category. Click a selected bar again to restore all ten rows.
+
+### Executive
+
+The cards cover 29,807 completed orders from February 2019 through July 2026. The trend and table show the latest 12 complete months. July sales rose 19.11% from June as order volume increased.
+
+![Executive overview showing completed sales, gross profit, margin, average order value, monthly trends and merchandise by order status.](previews/executive.webp)
+
+### Products
+
+Select **Jeans** to see how volume affects profit. Jeans sold 2,910 items at $45.57 gross profit per item. Outerwear & Coats earned $79.19 per item and generated more profit on 2,199 items.
+
+![Jeans selected in the profit ranking. Sales are $284.61K, gross profit is $132.60K, margin is 46.59% and share of store profit is 9.98%.](previews/products.webp)
+
+### Returns
+
+Select **Outerwear & Coats**. Customers returned 889 of 3,088 delivered items. The 28.79% return rate was 0.54 percentage points above all other categories combined. The $72,431 of gross profit associated with returned items measures exposure. Actual recovery and processing costs are unknown.
+
+![Outerwear and Coats selected on the Returns page. Its exposure represents 13.81% of store exposure and its return rate is 28.79% versus 28.25% for other items.](previews/returns.webp)
+
+### Simulator
+
+Change **Scope** while holding the other three inputs fixed. The line shows how the outcome varies with the relative reduction in return exposure. The **After pilot cost** card shows the result at the selected reduction.
+
+![Storewide scenario with a 5% reduction, 60% conversion and a $10,000 cost. The chart crosses break-even at a 3.18% reduction.](previews/simulator.webp)
 
 | At a 5% relative reduction, 60% kept and $10,000 cost | All categories | Outerwear & Coats + Jeans |
 |---|---:|---:|
 | Historical exposure | $524,316.76 | $126,662.38 |
 | Gross benefit | $15,729.50 | $3,799.87 |
-| Benefit after pilot cost | $5,729.50 | −$6,200.13 |
+| Benefit after pilot cost | +$5,729.50 | −$6,200.13 |
 | Required relative reduction | 3.18% | 13.16% |
 
-The four dropdowns set scope, reduction (0–20% in 1-point steps), conversion (0–100% in 5-point steps) and pilot cost ($0–20,000 in $500 steps). The line sweeps all reductions using the other three inputs. With zero kept share and positive spend, break-even is unreachable. With zero spend it is 0%.
+The model multiplies exposure by the relative reduction and the share converted to kept sales, then subtracts the pilot cost. A positive cost is unreachable at zero conversion. A free pilot breaks even at 0%. These hypothetical amounts span the full reporting window and cannot establish annual savings or realized impact.
+
+## Validation
+
+- **Power BI Desktop.** All four pages populated after refresh. All 12 checks in [QA.dax](QA.dax) returned true, covering financial totals, delivered and returned items, July results, both pilot scopes, zero conversion and zero spend. The screenshots show category filtering and the default simulator settings.
+- **Layout revision.** The current project gives long category labels more room, adjusts chart text and table spacing, and hides redundant total rows. The semantic model, DAX and filter definitions are unchanged. The revised layout passed schema and offline checks. The captures above predate those formatting changes.
+- **Reproduce the checks.** Run `python powerbi/verify.py` from the repository root. In Desktop, refresh the project, paste [QA.dax](QA.dax) into DAX query view and select **Run**. Expect one row of 12 true values. Use the page selections above to check interactions.
 
 ## How the model works
 
-- **Baseline** and **Lifecycle** hold all-store totals and the five status rows for February 2019 through July 2026. The sum of rounded status values differs from the reported total by one cent. The benchmark uses the reported total.
-- **Monthly** contains the twelve available complete months from August 2025 through July 2026. Month labels sort chronologically. The model calculates gross margin as total profit divided by sales. It displays the source growth and return percentages only at a single month.
-- **Merchandise** filters **Product** and **Risk** through two active, one-way category relationships. Each list contains ten categories. Nine overlap. Accessories is unique to the profit list and Shorts to the exposure list. A missing ranking means the relevant aggregate is unavailable. Cards start with the displayed ten categories. Store shares use the full portfolio denominator.
-- The category comparison subtracts the selected delivered and returned counts from their store totals, then computes the remaining items’ return rate. The gap is expressed in percentage points. Account for differences in return windows and item mix before choosing an intervention.
-- **Scope**, **Reduction**, **Conversion** and **Budget** are disconnected assumptions. **Sensitivity** supplies the chart axis. These inputs affect hypothetical outcomes only.
+- **Baseline** and **Lifecycle** hold store totals and five order statuses. Rounded status values sum to one cent less than the reported total. The benchmark uses the reported total.
+- **Monthly** holds August 2025 through July 2026. Margin is total profit divided by sales. The model displays the supplied growth and return rates for individual months.
+- **Merchandise** filters **Product** and **Risk** through two active, one-way category relationships. The profit and return exposure rankings each contain ten categories. Nine overlap. Accessories appears only in the profit list and Shorts only in the exposure list. Store shares use the full portfolio denominator.
+- **Return rate gap** compares the selected categories with the other delivered items. The model subtracts selected delivered and returned counts from store totals before computing the comparison rate. The gap is in percentage points.
+- **Scope**, **Reduction**, **Conversion** and **Budget** supply independent scenario inputs. **Sensitivity** supplies the chart axis. Months and categories stay separate because the archived tables do not contain monthly category breakdowns.
 
-The available tables have different grains. Joining months to categories would invent a breakdown that the saved aggregates cannot support. The independent benchmarks intentionally stay fixed when a month or category is selected.
+## Refreshing the source
 
-## Verify and refresh
+Refresh reloads the embedded snapshot. For a new snapshot, follow the [data refresh guide](../docs/refresh.md), replace the embedded inputs in Power Query and reconcile the benchmarks and report text. Keep both category rankings and rebuild the category dimension from their union.
 
-1. From this folder, run `python verify.py` with Python 3.10 or later. The offline checks compare embedded values with the five source CSVs in the adjacent data folder, look for unresolved report and measure references, test selection defaults and check visual bounds. They also check the default and two-category cases independently.
-2. In Desktop, refresh and run the contents of **QA.dax** in DAX query view. Each indicator should return true. Click the four selections above to inspect filters and labels. Desktop may reserialize project metadata when saved, so keep the source copy for comparison.
-3. A refresh reloads the embedded historical figures. Running the separate SQL pipeline or editing a CSV does not replace them. For a new snapshot, create a copy, replace the embedded inputs in Power Query and reconcile every fixed benchmark and narrative before release. Use the same date window for all tables. Retain the two category rankings independently, and rebuild the shared category list from their union.
-
-Microsoft documents the [project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [report definitions](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report) and [semantic models](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-dataset).
+The project includes the [report definition](TheLook.Report/) and [semantic model](TheLook.SemanticModel/). See Microsoft's [Power BI project documentation](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview) for format details.
