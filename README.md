@@ -16,12 +16,12 @@
 
 ## Test the decision
 
-In the [break-even simulator](https://ghazalesole.github.io/ecommerce-profitability-returns/#simulator), change **Eligible merchandise** from all categories to Outerwear & Coats + Jeans. Assume the pilot prevents 5% of historical return exposure, 60% of that amount becomes retained gross profit and the pilot costs $10,000.
+The [break-even simulator](https://ghazalesole.github.io/ecommerce-profitability-returns/#simulator) opens with **Outerwear & Coats + Jeans** selected. To compare the storewide result, choose **All categories** under **Eligible merchandise**. Both scenarios assume the pilot prevents 5% of historical return exposure, 60% of that amount becomes retained gross profit and the pilot costs $10,000.
 
 | Eligible merchandise | Gross profit tied to returns | Profit retained | After pilot cost |
 |---|---:|---:|---:|
-| All categories | $524,316.76 | $15,729.50 | +$5,729.50 |
 | Outerwear & Coats and Jeans | $126,662.38 | $3,799.87 | −$6,200.13 |
+| All categories | $524,316.76 | $15,729.50 | +$5,729.50 |
 
 These scenarios cover February 2019 through July 2026. For a real pilot, first estimate exposure for the eligible audience and test period. If sizing is a common reason for returns, randomly assign shoppers to the existing product page or one with an improved fit guide. Track gross profit per assigned visitor, conversion and 30-day returns.
 

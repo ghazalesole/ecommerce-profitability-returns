@@ -205,7 +205,7 @@ function ranks(risk){
  $('sort').onchange=e=>{state.sort[kind]=+e.target.value;ranks(risk);$('sort').focus({preventScroll:true})}
 }
 function choose(kind,index){state.index[kind]=index;ranks(!!kind);document.querySelector('.rank.sel').focus({preventScroll:true})}
-const scopes=[['All categories',O.return_exposure],[pairName,T.exposure],...D.returns.map(r=>[r.category,r.return_exposure])];
+const scopes=[[pairName,T.exposure],['All categories',O.return_exposure],...D.returns.map(r=>[r.category,r.return_exposure])];
 function sim(){
  root.innerHTML=titles('What can a returns pilot afford to spend?','Test a change in returned gross profit exposure over the full historical period. All assumptions are editable.','Illustration · Feb 2019 – Jul 2026')+
  `<section class="grid scenario"><div class="card controlpanel"><div class="between"><h2>Assumptions</h2><button id="reset" class="tag">Reset</button></div>
@@ -230,7 +230,7 @@ function recalc(){
  $('scopeVal').textContent=money(exposure,2)+' in historical exposure';
  for(const id of ['cut','keep','cost'])$(id+'v').textContent=id==='cost'?money(cost):pct(state[id],0);
  const required=hurdle>100?'Unreachable':pct(hurdle);
- $('result').innerHTML=`<div><small>Profit retained</small><b class="big">${money(benefit)}</b></div><div><small>After cost</small><b class="big ${effect>=0?'pos':'neg'}">${sign(effect)+money(effect)}</b></div><div><small>Break-even reduction</small><b class="big">${required}</b></div>`;
+ $('result').innerHTML=`<strong style="grid-column:1/-1">${scopes[scope][0]}</strong><div><small>Profit retained</small><b class="big">${money(benefit)}</b></div><div><small>After cost</small><b class="big ${effect>=0?'pos':'neg'}">${sign(effect)+money(effect)}</b></div><div><small>Break-even reduction</small><b class="big">${required}</b></div>`;
  const cuts=[3,5,10,15,20];let grid='<span>↓ / →</span>'+cuts.map(n=>`<span>${n}%</span>`).join('');
  for(const k of [100,80,60,40,20]){
   grid+=`<span class="yAxis">${k}%</span>`;
